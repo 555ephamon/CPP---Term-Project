@@ -635,7 +635,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4806336060693359480, guid: 6517e2c2f752252408ffbd6d671159d7, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4856247143375598312, guid: 6517e2c2f752252408ffbd6d671159d7, type: 3}
       propertyPath: m_Name
@@ -775,7 +775,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -649, y: 171}
+  m_AnchoredPosition: {x: -649, y: 234}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1246271327
@@ -800,7 +800,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Art Assets (itch.io)
 
-    
+
 
     Abyss Owl - Buttons
 
@@ -808,17 +808,9 @@ MonoBehaviour:
 
     ELV games - Meter
 
-    Vryell - Tutorial Buttons
-
-    pixLeroy - Sentinel Art
-
     Clembod - Melee Grunt, Player Sprite
 
-    Papoy Core - Boss Sprite
-
     Luiz  Melo - Ranged Grunt
-
-    King Kelpo - Cannon
 
     Foozle - Background
 
