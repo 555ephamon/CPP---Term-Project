@@ -10,18 +10,10 @@ public class CameraFollow : MonoBehaviour
     public float cameraSpeed = 5;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
-        if (target == null)
-        {
-            GameObject player = GameObject.FindGameObjectWithTag("Player");
-            if (player == null)
-            {
-                Debug.LogError("No Target assigned a player. Please include valid reference in the camera follow script");
-                return;
-            }
-            target = player.transform;
-        }
+        GameManager.Instance.OnPlayerSpawned += SetTarget;
+        GameManager.Instance.OnPlayerRespawned += UpdateCameraPosition;
     }
 
     //regular update function is specifically linked to computer's tick rate - useful for input handling/rendering
@@ -29,10 +21,11 @@ public class CameraFollow : MonoBehaviour
     //late update is the last update in a fram after all fixed update and update cycles have run. Unity specifies that LateUpdate is generally useful for camera movement as it is the last thing that will happen in a frame
 
     // Update is called once per frame
-    void Update()
+    void LateUpdate()
     {
         if (target == null) //this is an exit condition is object that needs to be run does not exist
         {
+            //TryGetPlayerInstance();
             return;
         }
         //need to capture current pos in order to modify x position for this update
@@ -44,4 +37,27 @@ public class CameraFollow : MonoBehaviour
 
         transform.position = Vector3.MoveTowards(transform.position, currentPos, cameraSpeed * Time.deltaTime);
     }
+    void SetTarget(PlayerController pc)
+    {
+        target = pc.transform;
+    }
+
+    void UpdateCameraPosition(PlayerController pc)
+{
+    Vector3 newPosition = transform.position;
+
+    newPosition.x = Mathf.Clamp(pc.transform.position.x, minXPos, maxXPos);
+    newPosition.y = Mathf.Clamp(pc.transform.position.y, minYPos, maxYPos);
+
+    transform.position = newPosition;
 }
+    void OnDestroy()
+    {
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.OnPlayerSpawned -= SetTarget;
+            GameManager.Instance.OnPlayerRespawned -= UpdateCameraPosition;
+        }
+    }
+}
+
